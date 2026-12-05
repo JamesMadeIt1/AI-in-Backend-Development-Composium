@@ -24,9 +24,12 @@ JWT_SECRET=replace-with-a-long-random-secret
 CLOUDINARY_CLOUD_NAME=your-cloud-name
 CLOUDINARY_API_KEY=your-api-key
 CLOUDINARY_API_SECRET=your-api-secret
+CORS_ORIGIN=http://localhost:3002
 ```
 
 `JWT_SECRET` is required to start the API. Set the three Cloudinary values to enable uploads; upload endpoints return `503` until configured. `PORT` defaults to `3002`. `MONGODB_URL` must point to a running MongoDB instance. Keep `.env` private; do not commit real credentials or secrets.
+
+`CORS_ORIGIN` is optional. It accepts a comma-separated list of browser origins; requests from tools such as Postman are allowed.
 
 ## Run
 
@@ -47,6 +50,25 @@ The server connects to MongoDB before listening on the configured port.
 ## API
 
 The default base URL is `http://localhost:3002`.
+
+## Deploy to Render
+
+1. Push this repository to GitHub.
+2. Create a MongoDB Atlas database and copy its connection string.
+3. In Render, select **New > Blueprint** and connect this repository. Render reads `render.yaml`.
+4. Enter the MongoDB Atlas connection string and Cloudinary credentials in the Render environment settings.
+5. Deploy the service and wait for the `/health` check to return `200`.
+6. Open the generated HTTPS URL in Postman and test `GET /health` or `GET /articles`.
+
+The public service URL must be added to the final assignment submission.
+
+For other Render setups, use:
+
+```text
+Build command: npm install
+Start command: npm start
+Health check: /health
+```
 
 ### Users
 

@@ -1,5 +1,5 @@
 {
-  "name": "File upload and Image Handling-Backend Development",
+  "name": "API Deployment -Week 14 - Backend Development",
   "version": "1.0.0",
   "description": "",
   "main": "src/app.js",
@@ -82,7 +82,8 @@
     "nodemon": "^3.1.14"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --check index.js && node --check src/app.js",
+    "build": "npm install",
     "start": "node index.js",
     "dev": "nodemon index.js"
   },

@@ -13,11 +13,30 @@ app.use(express.json());
 
 // Middleware
 const corsOptions = {
-  origin: 'http://localhost:3002'
+  origin: (origin, callback) => {
+    const allowedOrigins = (process.env.CORS_ORIGIN || '')
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('Origin not allowed by CORS'));
+  }
 };
 
 app.use(cors(corsOptions));
 app.use(logger);
+
+// Lightweight health check for deployment platforms.
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    service: 'Blog Post API'
+  });
+});
 
 // SignUp & LogIn routes
 app.use('/', UserRoutes);
